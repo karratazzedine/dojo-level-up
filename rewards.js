@@ -29,7 +29,7 @@ function wallet() {
   const spent = given + worldSpent + decorations.filter(item=>owned.includes(item.id)).reduce((sum,item)=>sum+item.cost,0);
   return {earned:earnedCoins,spent,balance:earnedCoins-spent,owned};
 }
-function rewardIsland() { worldPresentation='classic';renderWorld(); }
+function rewardIsland() { pendingPlacement=null;movingPiece=null;buildingMode='build';renderWorld(); }
 function progressView() {
   const all=events();
   const first=all.filter(event=>!event.retry);

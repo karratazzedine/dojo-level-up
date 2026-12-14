@@ -268,3 +268,20 @@ body[data-locked] header nav,body[data-locked] #sound-toggle,body[data-locked] #
 .classic-ground { position:absolute; transform:translate(-50%,-50%); width:12%; height:6.3%; background:var(--surface,#83b94b); clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%); opacity:.8; pointer-events:none; z-index:1; }
 .world-stage .world-piece { position:absolute; transform:translate(-50%,-100%); }
 @media(max-width:600px){.table-grid { grid-template-columns:repeat(5,minmax(0,1fr)); gap:5px; }.table-grid button { padding:10px 3px; }.table-grid strong { font-size:1.4rem; }.table-grid span,.table-grid small { font-size:.8rem; }.typed-answer-row { flex-wrap:wrap; }.typed-answer-row button { width:100%; }.mission-bar { flex-wrap:wrap; }.world-stage { min-width:0; aspect-ratio:1.25; }.plot { min-width:25px; min-height:25px; font-size:1rem; }}
+
+/* One integrated world: the original island and all its additions share one camera. */
+.element-catalogue { display:flex; gap:9px; overflow-x:auto; padding:3px 2px 13px; margin:4px 0 8px; scrollbar-color:#799b83 #17323f; }
+.element-catalogue button { flex:0 0 113px; display:flex; flex-direction:column; align-items:center; gap:3px; padding:9px 5px; background:linear-gradient(145deg,#24464d,#172f3d); }
+.element-catalogue .collection-icon { width:68px; height:68px; margin:0; }.element-catalogue strong { font-size:.88rem; line-height:1.3; }.element-catalogue small { color:#d5e8d8; font-size:.88rem; }.element-catalogue [aria-pressed=true] { border:2px solid #d5f780; background:#345346; color:#eaffb5; }
+.element-placement-bar { position:sticky; top:8px; z-index:20; display:flex; align-items:center; flex-wrap:wrap; gap:10px; padding:13px 17px; border:1px solid #87a264; border-radius:14px; background:linear-gradient(120deg,#304b37,#18323e); }
+.element-placement-bar>div { flex:1; min-width:190px; }.element-placement-bar strong,.element-placement-bar span { display:block; }.element-placement-bar>div>span,.placement-instruction { font-size:.9rem; color:#d9ebdc; }.element-placement-bar button { padding:9px 14px; }.world-view-actions>span { align-self:center; font-size:1rem; color:#daeddf; }
+.integrated-world { height:clamp(460px,70vh,720px); background:radial-gradient(ellipse at 30% 20%,#b5e9ec88,transparent 58%),linear-gradient(#2c6e84,#244358); }
+.integrated-island { position:absolute; object-fit:fill; z-index:0; pointer-events:none; user-select:none; -webkit-user-drag:none; border-radius:8px; }
+.integrated-world .land-hit { border:0; background:transparent; }.integrated-world .land-hit:hover,.integrated-world .land-hit:focus-visible { background:#dcffa34d; }
+.integrated-world .block-voxel i { background:linear-gradient(130deg,#ffffff16,transparent 70%),repeating-linear-gradient(45deg,#ffffff06 0 7px,transparent 7px 14px),var(--surface); }
+.edge-place { position:absolute; width:72px; height:36px; min-height:0; border:0; padding:0; border-radius:0; clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%); background:#c9f99418; z-index:1000000; box-shadow:none; touch-action:none; }
+.edge-place:hover,.edge-place:focus-visible { background:#dfff9b88; outline:0; }
+.placement-ghost { position:absolute; width:72px; height:36px; pointer-events:none; z-index:1000001; }
+.ghost-footprint { position:absolute; inset:0; background:#d4fc8588; clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%); }.ghost-item { position:absolute; left:50%; top:26px; width:126px; height:126px; transform:translate(-50%,-100%); opacity:.72; filter:drop-shadow(0 0 4px #edffbf); }
+.world-options { margin:18px 0; border:1px solid #5e8288; border-radius:12px; padding:14px 17px; }.world-options summary { cursor:pointer; font-weight:700; color:#e3efcf; }.world-options .world-toolbar { margin-bottom:0; }
+@media(max-width:650px){.element-catalogue button { flex-basis:97px; }.element-catalogue .collection-icon { width:58px; height:58px; }.element-placement-bar { padding:12px; }.element-placement-bar>div { flex-basis:100%; }.element-placement-bar button { flex:1; }.map-controls>span { font-size:.88rem; }.integrated-world { height:490px; }.world-view-actions { gap:8px; }.world-view-actions>span { font-size:.9rem; }}
