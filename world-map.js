@@ -76,7 +76,7 @@ function mapLayout(grid) {
   const minX=Math.min(backdrop.x,...projected.map(point=>point.x-100))-60;
   const minY=Math.min(backdrop.y,...projected.map(point=>point.y-150))-60;
   const maxX=Math.max(backdrop.x+backdrop.width,...projected.map(point=>point.x+100))+60;
-  const maxY=Math.max(backdrop.y+backdrop.height,...projected.map(point=>point.y+80))+60;
+  const maxY=Math.max(backdrop.y+backdrop.height,...projected.map(point=>point.y+190))+60;
   return {offsetX:-minX,offsetY:-minY,width:maxX-minX,height:maxY-minY,backdrop};
 }
 function worldMapMarkup(world,layout) {
@@ -95,8 +95,10 @@ function worldMapMarkup(world,layout) {
     const levels=[tile.material,...tile.stack.map(block=>block.material)];
     const height=tile.stack.length*blockDepth;
     const onBackdrop=tile.x>=home.x&&tile.x<home.x+6&&tile.y>=home.y&&tile.y<home.y+6;
-    return `<div class="land-cell" style="left:${projected.x+layout.offsetX-tileWidth/2}px;top:${projected.y+layout.offsetY}px;z-index:${(tile.x+tile.y-minDepth)*10+10}">
-      ${levels.map((material,level)=>onBackdrop&&level===0&&material==='grass'?'':`<span class="block-voxel material-${material}" style="top:${-level*blockDepth}px" aria-hidden="true"><i></i><b></b><em></em></span>`).join('')}
+    return `<div class="land-cell" style="left:${projected.x+layout.offsetX-tileWidth/2}px;top:${projected.y+layout.offsetY}px;z-index:${(tile.x+tile.y-minDepth)*10+10};--grass-x:${-tile.x*31}px;--grass-y:${-tile.y*19}px">
+      ${!onBackdrop&&(!world.grid.land[tileKey(tile.x,tile.y+1)])?'<span class="terrain-cliff cliff-left" aria-hidden="true"></span>':''}
+      ${!onBackdrop&&(!world.grid.land[tileKey(tile.x+1,tile.y)])?'<span class="terrain-cliff cliff-right" aria-hidden="true"></span>':''}
+      ${levels.map((material,level)=>onBackdrop&&level===0&&material==='grass'?'':`<span class="block-voxel level-${level} material-${material}" style="top:${-level*blockDepth}px" aria-hidden="true"><i></i><b></b><em></em></span>`).join('')}
       ${piece?`<button class="voxel-decor decor-${piece.type} map-piece variant-${piece.variant||0}" data-map-tile="${tile.x},${tile.y}" style="top:${tileHeight/2-height+8}px" aria-label="${name} op plek ${tile.x}, ${tile.y}"></button>`:''}
       <button class="land-hit" data-map-tile="${tile.x},${tile.y}" style="top:${-height}px" aria-label="${piece?'Bewerk '+name:'Plaats element'} op plek ${tile.x}, ${tile.y}"></button></div>`;
   }).join('');
@@ -112,7 +114,7 @@ function worldMapMarkup(world,layout) {
     ghost=`<div class="placement-ghost" style="left:${point.x+layout.offsetX-tileWidth/2}px;top:${point.y+layout.offsetY-height}px" aria-hidden="true"><span class="ghost-footprint"></span><span class="voxel-decor decor-${pendingPlacement.type} ghost-item"></span></div>`;
   }
   const bg=layout.backdrop;
-  return `<img class="integrated-island" src="island.webp" alt="Jouw vertrouwde eiland, met ruimte om verder te bouwen" style="left:${bg.x+layout.offsetX}px;top:${bg.y+layout.offsetY}px;width:${bg.width}px;height:${bg.height}px" draggable="false">`+land+frontier+ghost;
+  return `<img class="integrated-island" src="island-cutout-v2.png" alt="Jouw vertrouwde eiland, met ruimte om verder te bouwen" style="left:${bg.x+layout.offsetX}px;top:${bg.y+layout.offsetY}px;width:${bg.width}px;height:${bg.height}px" draggable="false">`+land+frontier+ghost;
 }
 function captureWorldCamera() {
   const viewport=screen.querySelector('#map-viewport');
